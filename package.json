@@ -1,0 +1,29 @@
+{
+  "name": "dollar-daily-price-scraper",
+  "version": "1.0.0",
+  "description": "Scrape USD prices from external product links and update WooCommerce products",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "mac:shades": "node mac-shade-scraper.js",
+    "mac:group": "node group-colors.js",
+    "mac:sort": "node sort-colors.js",
+    "mac:pdf": "node generate-color-pdf.js"
+  },
+  "keywords": [
+    "puppeteer",
+    "woocommerce",
+    "scraper",
+    "automation"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^1.6.5",
+    "dotenv": "^16.3.1",
+    "pdfkit": "^0.14.0",
+    "puppeteer": "^21.11.0"
+  }
+}
