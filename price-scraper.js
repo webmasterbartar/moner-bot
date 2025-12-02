@@ -14,9 +14,9 @@ class PriceScraper {
    */
   async init() {
     console.log('🌐 Launching browser...');
-    this.browser = await puppeteer.launch({
-      headless: false, // تغییر به false جهت نمایش مرورگر
-      executablePath: "C:/Program Files/Google/Chrome/Application/chrome.exe", // مسیر کروم ویندوز
+
+    const launchOptions = {
+      headless: process.env.PUPPETEER_HEADLESS !== 'false',
       args: [
         '--no-sandbox',
         '--disable-setuid-sandbox',
@@ -24,10 +24,17 @@ class PriceScraper {
         '--disable-accelerated-2d-canvas',
         '--disable-gpu',
       ],
-    });
+    };
+
+    // اگر در ویندوز هستیم و CHROME_PATH تعریف شده، از آن استفاده کن
+    if (process.env.CHROME_PATH) {
+      launchOptions.executablePath = process.env.CHROME_PATH;
+    }
+
+    this.browser = await puppeteer.launch(launchOptions);
 
     this.page = await this.browser.newPage();
-    
+
     // Set viewport and user agent
     await this.page.setViewport({ width: 1920, height: 1080 });
     await this.page.setUserAgent(
